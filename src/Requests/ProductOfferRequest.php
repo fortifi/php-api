@@ -29,6 +29,7 @@ class ProductOfferRequest
         "period" => $this->getPeriod(),
         "restrictive" => $this->isRestrictive(),
         "apiOnly" => $this->isApiOnly(),
+        "taxInclusive" => $this->isTaxInclusive(),
       ]
     );
   }
@@ -199,5 +200,15 @@ class ProductOfferRequest
   public function isApiOnly($default = false)
   {
     return Objects::property($this->_getResultJson(), 'apiOnly', $default);
+  }
+
+  /**
+   * @param bool $default
+   *
+   * @return boolean
+   */
+  public function isTaxInclusive($default = false)
+  {
+    return Objects::property($this->_getResultJson(), 'taxInclusive', $default);
   }
 }

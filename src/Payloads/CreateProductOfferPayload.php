@@ -13,6 +13,10 @@ class CreateProductOfferPayload
   protected $_setupDiscountAmount;
   protected $_setupDiscountType;
   protected $_apiOnly;
+  /**
+   * Treat the override amount as the total charged, including tax. Override offers only.
+   */
+  protected $_taxInclusive;
   protected $_term;
   protected $_termType;
 
@@ -51,6 +55,10 @@ class CreateProductOfferPayload
     {
       $this->_apiOnly = $data["apiOnly"];
     }
+    if(isset($data["taxInclusive"]))
+    {
+      $this->_taxInclusive = $data["taxInclusive"];
+    }
     if(isset($data["term"]))
     {
       $this->_term = (int)$data["term"];
@@ -74,6 +82,7 @@ class CreateProductOfferPayload
       "setupDiscountAmount" => $this->_setupDiscountAmount,
       "setupDiscountType"   => $this->_setupDiscountType,
       "apiOnly"             => $this->_apiOnly,
+      "taxInclusive"        => $this->_taxInclusive,
       "term"                => $this->_term,
       "termType"            => $this->_termType,
     ];
@@ -251,6 +260,29 @@ class CreateProductOfferPayload
   public function isApiOnly($default = false)
   {
     return (bool)$this->_apiOnly ?? $default;
+  }
+
+  /**
+   * @param bool $value
+   *
+   * @return $this
+   */
+  public function setTaxInclusive(?bool $value)
+  {
+    $this->_taxInclusive = $value;
+    return $this;
+  }
+
+  /**
+   * Treat the override amount as the total charged, including tax. Override offers only.
+   *
+   * @param bool $default
+   *
+   * @return boolean
+   */
+  public function isTaxInclusive($default = false)
+  {
+    return (bool)$this->_taxInclusive ?? $default;
   }
 
   /**

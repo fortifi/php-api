@@ -37,6 +37,10 @@ class OrderPublisherPayload
    * Sub Tracking ID 3 (leave blank to use visitor ID values)
    */
   protected $_sid3;
+  /**
+   * Media type the action came from, e.g. 'ap' for app order forms
+   */
+  protected $_mediaType;
 
   public function hydrate($data)
   {
@@ -73,6 +77,10 @@ class OrderPublisherPayload
     {
       $this->_sid3 = (string)$data["sid3"];
     }
+    if(isset($data["mediaType"]))
+    {
+      $this->_mediaType = (string)$data["mediaType"];
+    }
     return $this;
   }
 
@@ -88,6 +96,7 @@ class OrderPublisherPayload
       "sid1"          => $this->_sid1,
       "sid2"          => $this->_sid2,
       "sid3"          => $this->_sid3,
+      "mediaType"     => $this->_mediaType,
     ];
   }
 
@@ -292,6 +301,31 @@ class OrderPublisherPayload
   public function getSid3($default = null, $trim = true)
   {
     $value = $this->_sid3 ?? $default;
+    return $trim ? Strings::ntrim($value) : $value;
+  }
+
+  /**
+   * @param string $value
+   *
+   * @return $this
+   */
+  public function setMediaType(?string $value)
+  {
+    $this->_mediaType = $value;
+    return $this;
+  }
+
+  /**
+   * Media type the action came from, e.g. 'ap' for app order forms
+   *
+   * @param mixed $default
+   * @param bool $trim Trim Value
+   *
+   * @return string
+   */
+  public function getMediaType($default = null, $trim = true)
+  {
+    $value = $this->_mediaType ?? $default;
     return $trim ? Strings::ntrim($value) : $value;
   }
 }

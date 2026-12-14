@@ -4,6 +4,7 @@ namespace Fortifi\Api\V1\Endpoints;
 use Fortifi\Api\V1\Requests\OrderVerificationRequest;
 use Fortifi\Api\V1\Requests\OrderRequest;
 use Fortifi\Api\V1\Requests\OrderConfirmationRequest;
+use Fortifi\Api\V1\Requests\OrderAddProductsRequest;
 use Fortifi\Api\V1\Requests\EnvelopeRequest;
 use Fortifi\Api\V1\Requests\BoolMessageRequest;
 use Fortifi\Api\V1\Payloads\VerifyOrderPayload;
@@ -288,6 +289,36 @@ class OrdersOrderFidEndpoint extends ApiEndpoint
     ));
     $detail->addPostField('externalReference', $externalReference);
     $detail->addPostField('displayName', $displayName);
+    $detail->setMethod('PUT');
+    $request->setRequestDetail($detail);
+    return $request;
+  }
+
+  /**
+   * @summary Recalculate an open order's tax and totals for its customer's current
+   * location
+   *
+   * Set the customer's location first (PUT /customers/{customerFid}/location).
+   * The order takes the customer's current country, state, city and postal
+   * code.
+   *
+   * @return OrderAddProductsRequest
+   */
+  public function setRecalculate()
+  {
+    $request = new OrderAddProductsRequest();
+    $request->setConnection($this->_getConnection());
+    $request->setEndpoint($this);
+
+    $detail = new ApiRequestDetail();
+    $detail->setRequireAuth(true);
+    $detail->setUrl($this->_buildUrl(
+      str_replace(
+        array_keys($this->_replacements),
+        array_values($this->_replacements),
+        'orders/{orderFid}/recalculate'
+      )
+    ));
     $detail->setMethod('PUT');
     $request->setRequestDetail($detail);
     return $request;
